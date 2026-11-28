@@ -35,7 +35,7 @@ print(f"Loaded {len(df):,} comments")
 # Convert published_at to datetime
 if 'published_at' in df.columns:
     df['published_at'] = pd.to_datetime(df['published_at'], errors='coerce')
-    print("✓ Converted published_at to datetime")
+    print("OK Converted published_at to datetime")
 
 # Ensure numeric columns are numeric
 numeric_cols = ['like_count', 'reply_count']
@@ -237,7 +237,7 @@ for col, result in distribution_results.items():
     plt.tight_layout()
     filename = os.path.join(project_root, f"outputs/figures/comprehensive_distribution_{col}.png")
     plt.savefig(filename, dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: {filename}")
+    print(f"OK Saved: {filename}")
     plt.close()
 
 # Save distribution analysis summary
@@ -262,7 +262,7 @@ dist_summary = pd.DataFrame([
 ])
 
 dist_summary.to_csv(os.path.join(project_root, 'outputs/tables/distribution_analysis_summary.csv'), index=False)
-print("\n✓ Distribution analysis summary saved")
+print("\nOK Distribution analysis summary saved")
 
 print("\n" + "=" * 80)
 print("PART 2: TIME SERIES ANALYSIS")
@@ -314,7 +314,7 @@ if 'published_at' in df.columns and df['published_at'].notna().sum() > 0:
     
     plt.tight_layout()
     plt.savefig(os.path.join(project_root, 'outputs/figures/timeseries_engagement.png'), dpi=300, bbox_inches='tight', facecolor='white')
-    print("✓ Saved: timeseries_engagement.png")
+    print("OK Saved: timeseries_engagement.png")
     plt.close()
     
     # Time series by sentiment (if sentiment columns exist)
@@ -368,7 +368,7 @@ if 'published_at' in df.columns and df['published_at'].notna().sum() > 0:
         
         plt.tight_layout()
         plt.savefig(os.path.join(project_root, 'outputs/figures/timeseries_sentiment.png'), dpi=300, bbox_inches='tight', facecolor='white')
-        print("✓ Saved: timeseries_sentiment.png")
+        print("OK Saved: timeseries_sentiment.png")
         plt.close()
     
     # Save time series summary statistics
@@ -382,7 +382,7 @@ if 'published_at' in df.columns and df['published_at'].notna().sum() > 0:
     
     time_summary_df = pd.DataFrame([time_summary])
     time_summary_df.to_csv(os.path.join(project_root, 'outputs/tables/timeseries_summary.csv'), index=False)
-    print("✓ Time series summary saved")
+    print("OK Time series summary saved")
     
 else:
     print("WARNING: No valid published_at timestamps found. Skipping time series analysis.")

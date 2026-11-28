@@ -42,7 +42,7 @@ model = AutoModelForSequenceClassification.from_pretrained(EMOTION_MODEL)
 emotion_labels = model.config.id2label
 all_emotion_names = [emotion_labels[i] for i in sorted(emotion_labels.keys())]
 
-print(f"✓ Found {len(all_emotion_names)} emotion categories")
+print(f"OK Found {len(all_emotion_names)} emotion categories")
 print(f"  Emotions: {', '.join(all_emotion_names)}")
 
 # ============================================================================
@@ -60,7 +60,7 @@ if not os.path.exists(emotion_data_path):
 print(f"Loading emotion data from: {emotion_data_path}")
 df_emotions = pd.read_csv(emotion_data_path)
 
-print(f"✓ Loaded {len(df_emotions):,} comments with emotion data")
+print(f"OK Loaded {len(df_emotions):,} comments with emotion data")
 
 # ============================================================================
 # STEP 3: CALCULATE COUNTS AND PERCENTAGES FOR ALL EMOTIONS
@@ -99,7 +99,7 @@ emotion_df = emotion_df.sort_values('count', ascending=False).reset_index(drop=T
 print(f"\nNote: 'neutral' category has {neutral_count:,} comments ({neutral_percentage}%)")
 print(f"  This is excluded from the 27 emotions analysis.")
 
-print(f"✓ Calculated statistics for {len(emotion_df)} emotions")
+print(f"OK Calculated statistics for {len(emotion_df)} emotions")
 print(f"\nTop 5 emotions:")
 print(emotion_df.head(5).to_string(index=False))
 print(f"\nBottom 5 emotions:")
@@ -113,7 +113,7 @@ print("\n=== STEP 4: SAVING CSV TABLE ===\n")
 csv_output_path = f'{output_dir}/tables/all_27_emotions_complete_statistics.csv'
 emotion_df.to_csv(csv_output_path, index=False)
 
-print(f"✓ Saved CSV table to: {csv_output_path}")
+print(f"OK Saved CSV table to: {csv_output_path}")
 print(f"  Total emotions: {len(emotion_df)}")
 print(f"  Total comments: {total_comments:,}")
 
@@ -182,7 +182,7 @@ plt.tight_layout()
 # Save figure
 figure_output_path = f'{output_dir}/figures/supplementary_all_27_emotions_percentages.png'
 plt.savefig(figure_output_path, dpi=300, bbox_inches='tight')
-print(f"✓ Saved figure to: {figure_output_path}")
+print(f"OK Saved figure to: {figure_output_path}")
 
 # ============================================================================
 # STEP 6: CREATE ALTERNATIVE VISUALIZATION - COMPACT COMPARISON CHART
@@ -228,7 +228,7 @@ plt.tight_layout()
 # Save compact version
 compact_output_path = f'{output_dir}/figures/supplementary_all_27_emotions_comparison.png'
 plt.savefig(compact_output_path, dpi=300, bbox_inches='tight')
-print(f"✓ Saved compact comparison chart to: {compact_output_path}")
+print(f"OK Saved compact comparison chart to: {compact_output_path}")
 
 # ============================================================================
 # SUMMARY
@@ -236,14 +236,14 @@ print(f"✓ Saved compact comparison chart to: {compact_output_path}")
 print("\n" + "="*70)
 print("SUMMARY")
 print("="*70)
-print(f"\n✓ CSV Table: {csv_output_path}")
+print(f"\nOK CSV Table: {csv_output_path}")
 print(f"  - {len(emotion_df)} emotions listed (27 non-neutral emotions)")
 print(f"  - Columns: emotion, count, percentage")
 print(f"  - Note: 'neutral' category ({neutral_count:,} comments, {neutral_percentage}%) excluded")
-print(f"\n✓ Figure 1 (Full): {figure_output_path}")
+print(f"\nOK Figure 1 (Full): {figure_output_path}")
 print(f"  - All 27 emotions with percentage frequencies")
 print(f"  - Size: 10x14 inches, 300 DPI")
-print(f"\n✓ Figure 2 (Compact): {compact_output_path}")
+print(f"\nOK Figure 2 (Compact): {compact_output_path}")
 print(f"  - Compact comparison chart for easy viewing")
 print(f"  - Size: 12x8 inches, 300 DPI")
 print(f"\nTotal comments analyzed: {total_comments:,}")

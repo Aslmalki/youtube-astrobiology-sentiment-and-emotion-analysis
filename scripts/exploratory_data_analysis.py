@@ -47,8 +47,8 @@ print("=" * 60)
 df['text_length'] = df['comment_text_original'].str.len().fillna(0).astype('int32')
 df['word_count'] = df['comment_text_original'].str.split().str.len().fillna(0).astype('int32')
 
-print(f"✓ Created text_length (character count)")
-print(f"✓ Created word_count (word count)")
+print(f"OK Created text_length (character count)")
+print(f"OK Created word_count (word count)")
 
 # CRITICAL: Convert all numeric columns to proper numeric types
 numeric_cols = ['like_count', 'reply_count', 'text_length', 'word_count']
@@ -60,7 +60,7 @@ for col in numeric_cols:
     df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
     if col != 'video_view_count':  # Keep video_view_count as int64
         df[col] = df[col].astype('int32')
-    print(f"✓ Converted {col} to {'int64' if col == 'video_view_count' else 'int32'}")
+    print(f"OK Converted {col} to {'int64' if col == 'video_view_count' else 'int32'}")
 
 print(f"\nDataset shape: {df.shape}")
 print(f"Memory usage: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
@@ -115,7 +115,7 @@ def plot_distribution_publication_quality(data, column, title, xlabel):
     plt.tight_layout()
     filename = f"../outputs/figures/distribution_{column.lower()}.png"
     plt.savefig(filename, dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: {filename}")
+    print(f"OK Saved: {filename}")
     plt.close()
 
 # Apply to all numerical variables
@@ -198,7 +198,7 @@ for col in numeric_cols:
 os.makedirs('../outputs/tables', exist_ok=True)
 outlier_df = pd.DataFrame(outlier_results)
 outlier_df.to_csv('../outputs/tables/outlier_analysis.csv', index=False)
-print("\n✓ Outlier analysis saved to outputs/tables/outlier_analysis.csv")
+print("\nOK Outlier analysis saved to outputs/tables/outlier_analysis.csv")
 
 # Boxplot visualization
 print("=" * 60)
@@ -258,7 +258,7 @@ for idx, col in enumerate(plot_cols):
 
 plt.tight_layout()
 plt.savefig('../outputs/figures/outlier_boxplots.png', dpi=300, bbox_inches='tight', facecolor='white')
-print("✓ Boxplots saved to outputs/figures/outlier_boxplots.png")
+print("OK Boxplots saved to outputs/figures/outlier_boxplots.png")
 plt.close()
 
 # Correlation analysis
@@ -301,13 +301,13 @@ axes[1].set_title('Pearson Correlation Matrix\n(Linear Relationships)',
 
 plt.tight_layout()
 plt.savefig('../outputs/figures/correlation_matrix.png', dpi=300, bbox_inches='tight', facecolor='white')
-print("✓ Correlation matrices saved")
+print("OK Correlation matrices saved")
 plt.close()
 
 # Save correlation tables
 corr_spearman.to_csv('../outputs/tables/correlation_spearman.csv')
 corr_pearson.to_csv('../outputs/tables/correlation_pearson.csv')
-print("✓ Correlation tables saved")
+print("OK Correlation tables saved")
 
 # Topic distribution analysis
 print("=" * 60)
@@ -328,7 +328,7 @@ if 'search_query' in df.columns:
     
     # Save table
     topic_distribution.to_csv('../outputs/tables/topic_distribution.csv', index=False)
-    print("\n✓ Topic distribution table saved")
+    print("\nOK Topic distribution table saved")
     
     # Create horizontal bar chart
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -348,7 +348,7 @@ if 'search_query' in df.columns:
     
     plt.tight_layout()
     plt.savefig('../outputs/figures/topic_distribution.png', dpi=300, bbox_inches='tight', facecolor='white')
-    print("✓ Topic distribution saved")
+    print("OK Topic distribution saved")
     plt.close()
 else:
     print("WARNING: 'search_query' column not found in dataset")
@@ -410,7 +410,7 @@ for col in numeric_cols:
 
 summary_df = pd.DataFrame(summary_results)
 summary_df.to_csv('../outputs/tables/summary_statistics.csv', index=False)
-print("\n✓ Summary statistics saved")
+print("\nOK Summary statistics saved")
 print("\n" + "=" * 60)
 print("NOTEBOOK 2 COMPLETE")
 print("=" * 60)

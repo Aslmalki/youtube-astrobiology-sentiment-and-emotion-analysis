@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (large files - use sample_data.csv for reproducibility)
+data/raw/
+data/processed/
+
+# Outputs
+outputs/
+*.pdf
+
+# Logs
+*.log
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+credentials.json
+**/credentials.json
+*secret*
+*.pem
+id_rsa
+id_rsa.pub
+
+# Apple metadata
+._*

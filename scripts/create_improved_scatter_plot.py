@@ -144,7 +144,7 @@ fig1, ax1 = create_scatter_plot(with_shade=True)
 output_path1 = os.path.join(project_root, 'outlier_analysis', 'scatter_likes_vs_replies_improved.png')
 fig1.savefig(output_path1, dpi=300, bbox_inches='tight', facecolor='white')
 plt.close(fig1)
-print(f"✓ Saved: {output_path1}")
+print(f"OK Saved: {output_path1}")
 
 # Create version WITHOUT shaded region
 print("\nCreating scatter plot WITHOUT shaded region...")
@@ -152,7 +152,7 @@ fig2, ax2 = create_scatter_plot(with_shade=False)
 output_path2 = os.path.join(project_root, 'outlier_analysis', 'scatter_likes_vs_replies_improved_no_shade.png')
 fig2.savefig(output_path2, dpi=300, bbox_inches='tight', facecolor='white')
 plt.close(fig2)
-print(f"✓ Saved: {output_path2}")
+print(f"OK Saved: {output_path2}")
 
 print("\n" + "=" * 80)
 print("IMPROVED SCATTER PLOTS CREATED")

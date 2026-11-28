@@ -219,7 +219,7 @@ os.makedirs(output_dir, exist_ok=True)
 
 improved_path = os.path.join(output_dir, 'improved_categorized_outliers.csv')
 categorization_df.to_csv(improved_path, index=False)
-print(f"\n✓ Improved categorization saved to: {improved_path}")
+print(f"\nOK Improved categorization saved to: {improved_path}")
 
 # Generate detailed analysis report
 print("\n" + "=" * 80)
@@ -293,7 +293,7 @@ report_path = os.path.join(output_dir, 'improved_categorization_analysis.txt')
 with open(report_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(report_lines))
 
-print(f"✓ Detailed analysis report saved to: {report_path}")
+print(f"OK Detailed analysis report saved to: {report_path}")
 
 print("\n" + "=" * 80)
 print("ANALYSIS COMPLETE")

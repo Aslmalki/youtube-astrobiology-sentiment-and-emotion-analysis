@@ -39,7 +39,7 @@ required_cols = ['text_textblob', 'text_vader', 'text_transformer']
 for col in required_cols:
     if col not in df.columns:
         raise ValueError(f"Required column {col} not found in dataset")
-    print(f"✓ {col} column found")
+    print(f"OK {col} column found")
 
 # Cell 5: TextBlob Sentiment Analysis
 from textblob import TextBlob
@@ -85,7 +85,7 @@ df[['sentiment_textblob', 'polarity_textblob']] = df['text_textblob'].progress_a
     lambda x: pd.Series(get_textblob_sentiment(x))
 )
 
-print(f"\n✓ TextBlob complete")
+print(f"\nOK TextBlob complete")
 print(f"\nDistribution:")
 print(df['sentiment_textblob'].value_counts())
 print(f"\nPolarity statistics:")
@@ -138,7 +138,7 @@ df[['sentiment_vader', 'compound_vader']] = df['text_vader'].progress_apply(
     lambda x: pd.Series(get_vader_sentiment(x))
 )
 
-print(f"\n✓ VADER complete")
+print(f"\nOK VADER complete")
 print(f"\nDistribution:")
 print(df['sentiment_vader'].value_counts())
 print(f"\nCompound score statistics:")
@@ -243,7 +243,7 @@ df['sentiment_transformer'] = [r['label'].upper().replace('POSITIVE', 'positive'
                                for r in transformer_results]
 df['confidence_transformer'] = [r['score'] for r in transformer_results]
 
-print(f"\n✓ Transformer complete")
+print(f"\nOK Transformer complete")
 print(f"\nDistribution:")
 print(df['sentiment_transformer'].value_counts())
 print(f"\nConfidence statistics:")
@@ -258,7 +258,7 @@ df.to_csv(output_path, index=False)
 print("=" * 60)
 print("SAVING SENTIMENT RESULTS")
 print("=" * 60)
-print(f"✓ Sentiment results saved: {output_path}")
+print(f"OK Sentiment results saved: {output_path}")
 print(f"  Rows: {len(df):,}")
 print(f"  Columns: {len(df.columns)}")
 

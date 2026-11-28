@@ -24,12 +24,12 @@ project_root = os.path.dirname(script_dir)
 data_path = os.path.join(project_root, 'data/processed/02_preprocessed_data.csv')
 print(f"\nLoading data from: {data_path}")
 df = pd.read_csv(data_path)
-print(f"✓ Loaded {len(df):,} comments")
+print(f"OK Loaded {len(df):,} comments")
 
 # Filter to valid topics
 valid_topics = ['3I/ATLAS', 'Oumuamua', 'K2-18b', "Tabby's Star", 'Venus phosphine']
 df = df[df['search_query'].isin(valid_topics)].copy()
-print(f"✓ Filtered to {len(df):,} comments with valid topics")
+print(f"OK Filtered to {len(df):,} comments with valid topics")
 
 # Ensure numeric columns
 numeric_cols = ['text_length', 'word_count', 'question_count', 'exclamation_count']
@@ -113,7 +113,7 @@ for col, metric_name in metrics.items():
             print(f"    which specific topic pairs differ significantly.")
         
     except Exception as e:
-        print(f"  ❌ Error performing test: {str(e)}")
+        print(f"  ERROR Error performing test: {str(e)}")
         continue
 
 # Save results
@@ -122,7 +122,7 @@ if results:
     output_path = os.path.join(project_root, 'outputs/tables/rq2_engagement_patterns_kruskal_wallis.csv')
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     results_df.to_csv(output_path, index=False)
-    print(f"\n✓ Results saved to: {output_path}")
+    print(f"\nOK Results saved to: {output_path}")
     
     # Print summary
     print("\n" + "="*80)

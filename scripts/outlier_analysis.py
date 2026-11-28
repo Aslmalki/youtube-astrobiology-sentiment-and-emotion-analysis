@@ -177,7 +177,7 @@ comparison_df = comparison_df.round(2)
 # Save comparison table
 comparison_path = os.path.join(output_dir, 'outlier_comparison_table.csv')
 comparison_df.to_csv(comparison_path, index=False)
-print(f"\n✓ Comparison table saved: {comparison_path}")
+print(f"\nOK Comparison table saved: {comparison_path}")
 print("\nComparison Table Preview:")
 print(comparison_df.head(15).to_string(index=False))
 
@@ -226,7 +226,7 @@ top_examples.columns = ['Comment Text', 'Likes', 'Replies', 'Topic', 'Sentiment'
 # Save top examples
 examples_path = os.path.join(output_dir, 'top_outlier_examples.csv')
 top_examples.to_csv(examples_path, index=False)
-print(f"\n✓ Top examples saved: {examples_path}")
+print(f"\nOK Top examples saved: {examples_path}")
 print("\nTop 5 by Likes:")
 print(top_likes[['comment_text_original', 'like_count', 'reply_count', 'search_query', 'sentiment_transformer']].to_string(index=False))
 
@@ -267,7 +267,7 @@ if 'search_query' in df.columns:
     # Save topic analysis
     topic_path = os.path.join(output_dir, 'outlier_topic_analysis.csv')
     topic_analysis_df.to_csv(topic_path, index=False)
-    print(f"\n✓ Topic analysis saved: {topic_path}")
+    print(f"\nOK Topic analysis saved: {topic_path}")
     print("\nTopic Analysis:")
     print(topic_analysis_df.to_string(index=False))
 else:
@@ -341,7 +341,7 @@ categorized = categorized.sort_values('Combined Engagement', ascending=False).re
 # Save categorized outliers
 categorized_path = os.path.join(output_dir, 'categorized_outliers.csv')
 categorized.to_csv(categorized_path, index=False)
-print(f"\n✓ Categorized outliers saved: {categorized_path}")
+print(f"\nOK Categorized outliers saved: {categorized_path}")
 print("\nCategory Distribution:")
 print(categorized['Category'].value_counts())
 print("\nTop 5 Categorized Examples:")
@@ -368,7 +368,7 @@ ax.grid(alpha=0.3, linestyle='--')
 plt.tight_layout()
 scatter_path = os.path.join(output_dir, 'scatter_likes_vs_replies.png')
 plt.savefig(scatter_path, dpi=300, bbox_inches='tight', facecolor='white')
-print(f"✓ Saved: {scatter_path}")
+print(f"OK Saved: {scatter_path}")
 plt.close()
 
 # 2. Box plot: engagement by topic
@@ -403,7 +403,7 @@ if 'search_query' in df.columns:
     plt.tight_layout()
     boxplot_path = os.path.join(output_dir, 'boxplot_engagement_by_topic.png')
     plt.savefig(boxplot_path, dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: {boxplot_path}")
+    print(f"OK Saved: {boxplot_path}")
     plt.close()
 
 # 3. Bar chart: outliers per topic
@@ -440,7 +440,7 @@ if 'search_query' in df.columns:
     plt.tight_layout()
     bar_topic_path = os.path.join(output_dir, 'bar_outliers_per_topic.png')
     plt.savefig(bar_topic_path, dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: {bar_topic_path}")
+    print(f"OK Saved: {bar_topic_path}")
     plt.close()
 
 # 4. Bar chart: outlier categories
@@ -463,7 +463,7 @@ if 'Category' in top_20.columns:
     plt.tight_layout()
     bar_cat_path = os.path.join(output_dir, 'bar_outlier_categories.png')
     plt.savefig(bar_cat_path, dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: {bar_cat_path}")
+    print(f"OK Saved: {bar_cat_path}")
     plt.close()
 
 print("\n" + "=" * 80)
@@ -518,7 +518,7 @@ with open(summary_path, 'w', encoding='utf-8') as f:
     f.write("Copy these sentences into your paper:\n\n")
     for i, sentence in enumerate(summary_sentences, 1):
         f.write(f"{i}. {sentence}\n\n")
-print(f"\n✓ Summary statistics saved: {summary_path}")
+print(f"\nOK Summary statistics saved: {summary_path}")
 
 print("\n" + "=" * 80)
 print("ANALYSIS COMPLETE")

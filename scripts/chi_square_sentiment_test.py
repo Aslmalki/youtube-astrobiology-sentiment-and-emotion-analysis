@@ -336,16 +336,16 @@ report_path = os.path.join(output_dir, 'chi_square_sentiment_test_report.txt')
 with open(report_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(report_lines))
 
-print(f"\n✓ Report saved to: {report_path}")
+print(f"\nOK Report saved to: {report_path}")
 
 # Also save contingency tables as CSV
 contingency_2x2_path = os.path.join(output_dir, 'contingency_table_2x2.csv')
 contingency_2x2.to_csv(contingency_2x2_path)
-print(f"✓ 2x2 Contingency table saved to: {contingency_2x2_path}")
+print(f"OK 2x2 Contingency table saved to: {contingency_2x2_path}")
 
 contingency_2x3_path = os.path.join(output_dir, 'contingency_table_2x3.csv')
 contingency_2x3.to_csv(contingency_2x3_path)
-print(f"✓ 2x3 Contingency table saved to: {contingency_2x3_path}")
+print(f"OK 2x3 Contingency table saved to: {contingency_2x3_path}")
 
 print("\n" + "=" * 80)
 print("ANALYSIS COMPLETE")

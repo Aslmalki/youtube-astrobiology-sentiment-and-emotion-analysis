@@ -1,6 +1,6 @@
 # Reproducibility Index: Paper Figures and Tables
 
-This document maps each figure and table in the paper *"Sentiment and emotion are weak predictors of engagement: A multi-method analysis of astrobiology topics on YouTube"* to the script(s) that generate them. Run scripts from the `Github_Copy` root directory.
+This document maps each figure and table in the paper *"Sentiment and emotion are weak predictors of engagement: A multi-method analysis of astrobiology topics on YouTube"* to the script(s) that generate them. Run scripts from the repository root directory.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ This document maps each figure and table in the paper *"Sentiment and emotion ar
 | **Fig 8** | Median engagement by sentiment (boxplots, log scale) | `downstream_analysis.py` | `outputs/figures/sentiment_engagement_relationship.png` |
 | **Fig 9** | Correlation heatmaps (Spearman + Pearson) | `regenerate_correlation_heatmap_larger.py` | `outputs/figures/correlation_matrix.png` |
 | **Fig 10** | Scatter: likes vs replies, outliers highlighted | `create_improved_scatter_plot.py` | `outputs/figures/likes_vs_replies_outliers.png` |
-| **Fig 11** | Emotion valence diverging chart | `create_emotion_valence_diverging_chart.py` | `outputs/figures/emotion_diverging_chart.png` |
+| **Fig 11** | Emotion valence diverging chart | `create_emotion_valence_diverging_chart.py` | `outputs/figures/Fig11_goemotions_official.png` |
 | **Fig 12** | Heatmap: top 20 emotions by topic | `emotion_analysis.py` | `outputs/figures/fig2b_heatmap.png` |
 | **Fig 13** | Forest plot: emotions vs engagement | `emotion_analysis.py` | `outputs/figures/fig4a_forest_plot.png` |
 | **Fig 14** | Decision framework (conceptual) | N/A | Manual/diagram |
@@ -53,7 +53,7 @@ This document maps each figure and table in the paper *"Sentiment and emotion ar
 ## Run Order for Full Reproducibility
 
 ```bash
-# From Github_Copy/ directory
+# From the repository root
 cd scripts
 
 # 1. Pipeline (requires data/raw/ with YouTube comments)
@@ -87,8 +87,8 @@ python create_improved_scatter_plot.py
 
 # 7. Emotion analysis (requires emotion model; run after emotion_analysis.py)
 python emotion_analysis.py
-python create_emotion_valence_diverging_chart.py
 python create_all_27_emotions_figure_and_table.py
+python create_emotion_valence_diverging_chart.py
 python chi_square_emotion_topic_test.py
 python emotion_outlier_analysis.py
 ```

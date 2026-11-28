@@ -103,7 +103,7 @@ output_path = os.path.join(project_root, 'outputs/tables/normality_tests_per_top
 os.makedirs(os.path.dirname(output_path), exist_ok=True)
 results_df.to_csv(output_path, index=False)
 print(f"\n{'='*80}")
-print(f"✓ Results saved to: {output_path}")
+print(f"OK Results saved to: {output_path}")
 
 # Summary: Check if all topics reject normality
 print(f"\n{'='*80}")
@@ -122,7 +122,7 @@ for metric in engagement_metrics:
         for _, row in metric_results[~metric_results['rejects_normality']].iterrows():
             print(f"    - {row['topic']}: Shapiro={row['shapiro_p']:.6f}, D'Agostino={row['dagostino_p']:.6f}, JB={row['jarque_bera_p']:.6f}")
     else:
-        print(f"  ✓ All topics strongly reject normality (p < 0.001)")
+        print(f"  OK All topics strongly reject normality (p < 0.001)")
 
 print(f"\n{'='*80}")
 print("ANALYSIS COMPLETE")

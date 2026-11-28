@@ -53,7 +53,7 @@ required_cols = ['search_query', 'sentiment_textblob', 'sentiment_vader', 'senti
 for col in required_cols:
     if col not in df.columns:
         raise ValueError(f"Required column {col} not found in dataset")
-    print(f"✓ {col} column found")
+    print(f"OK {col} column found")
 
 # Cell 5: Chi-square Test
 def perform_chi_square_test(df, topic_col, sentiment_col):
@@ -129,7 +129,7 @@ for model in models:
     # Save contingency table
     os.makedirs(os.path.join(project_root, 'outputs', 'tables'), exist_ok=True)
     result['contingency_table'].to_csv(os.path.join(project_root, 'outputs', 'tables', f'contingency_table_{model}.csv'))
-    print(f"✓ Contingency table saved")
+    print(f"OK Contingency table saved")
 
 # Save chi-square results
 chi_square_summary = pd.DataFrame({
@@ -140,7 +140,7 @@ chi_square_summary = pd.DataFrame({
     'cramers_v': [chi_square_results[m]['cramers_v'] for m in models]
 })
 chi_square_summary.to_csv(os.path.join(project_root, 'outputs', 'tables', 'chi_square_results.csv'), index=False)
-print("\n✓ Chi-square results saved")
+print("\nOK Chi-square results saved")
 
 # Cell 7: Pairwise Comparisons
 def perform_pairwise_chi_square(df, topic_col, sentiment_col, topics):
@@ -225,9 +225,9 @@ for model in models:
     # Save pairwise results
     pairwise_df = pd.DataFrame(results)
     pairwise_df.to_csv(os.path.join(project_root, 'outputs', 'tables', f'pairwise_comparisons_{model}.csv'), index=False)
-    print(f"  ✓ Pairwise results saved")
+    print(f"  OK Pairwise results saved")
 
-print("\n✓ All pairwise comparisons complete")
+print("\nOK All pairwise comparisons complete")
 
 # Cell 9: Sentiment Distribution Visualizations
 print("=" * 60)
@@ -268,10 +268,10 @@ for model in models:
     
     plt.tight_layout()
     plt.savefig(os.path.join(project_root, 'outputs', 'figures', f'sentiment_distribution_{model}.png'), dpi=300, bbox_inches='tight', facecolor='white')
-    print(f"✓ Saved: sentiment_distribution_{model}.png")
+    print(f"OK Saved: sentiment_distribution_{model}.png")
     plt.close()
 
-print("\n✓ All sentiment distribution visualizations saved")
+print("\nOK All sentiment distribution visualizations saved")
 
 # Cell 11: Engagement Analysis
 print("=" * 60)
@@ -311,7 +311,7 @@ for model in models:
     
     engagement_results[model] = model_results
 
-print("\n✓ Engagement analysis complete")
+print("\nOK Engagement analysis complete")
 
 # Cell 11b: Kruskal-Wallis Tests for Sentiment-Engagement Relationship
 print("=" * 60)
@@ -386,7 +386,7 @@ for model in models:
 if kruskal_results:
     kruskal_df = pd.DataFrame(kruskal_results)
     kruskal_df.to_csv(os.path.join(project_root, 'outputs', 'tables', 'sentiment_engagement_relationship.csv'), index=False)
-    print("\n✓ Kruskal-Wallis test results saved to outputs/tables/sentiment_engagement_relationship.csv")
+    print("\nOK Kruskal-Wallis test results saved to outputs/tables/sentiment_engagement_relationship.csv")
     
     # Display summary
     print("\n" + "=" * 60)
@@ -429,7 +429,7 @@ for topic in valid_topics:
 
 examples_df = pd.DataFrame(examples)
 examples_df.to_csv(os.path.join(project_root, 'outputs', 'tables', 'qualitative_examples.csv'), index=False)
-print(f"✓ Saved {len(examples)} qualitative examples")
+print(f"OK Saved {len(examples)} qualitative examples")
 
 # Display sample
 print("\nSample examples:")
@@ -520,7 +520,7 @@ report_text = '\n'.join(report)
 with open(os.path.join(project_root, 'RESULTS_REPORT.md'), 'w', encoding='utf-8') as f:
     f.write(report_text)
 
-print("✓ Results report saved to RESULTS_REPORT.md")
+print("OK Results report saved to RESULTS_REPORT.md")
 print(f"\nReport length: {len(report_text)} characters")
 report_sections = len([line for line in report if line.startswith('##')])
 print(f"Report sections: {report_sections}")

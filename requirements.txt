@@ -22,6 +22,7 @@ sentencepiece>=0.1.99
 
 # Emotion analysis
 networkx>=3.0
+python-louvain>=0.16
 
 # Utilities
 tqdm>=4.65.0

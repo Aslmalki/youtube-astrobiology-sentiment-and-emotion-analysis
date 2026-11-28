@@ -40,7 +40,7 @@ if not os.path.exists(data_path):
     raise FileNotFoundError(f"Could not find data file. Checked: {data_path}")
 
 df = pd.read_csv(data_path)
-print(f"✓ Loaded dataset: {len(df):,} rows × {len(df.columns)} columns")
+print(f"OK Loaded dataset: {len(df):,} rows × {len(df.columns)} columns")
 
 # ============================================================================
 # STEP 2: PREPARE SENTIMENT SCORES
@@ -51,13 +51,13 @@ print("\n=== STEP 2: PREPARING SENTIMENT SCORES ===\n")
 if 'polarity_textblob' not in df.columns:
     raise ValueError("polarity_textblob column not found")
 df['textblob_score'] = df['polarity_textblob'].copy()
-print(f"✓ TextBlob: Using polarity_textblob (range: [{df['textblob_score'].min():.4f}, {df['textblob_score'].max():.4f}])")
+print(f"OK TextBlob: Using polarity_textblob (range: [{df['textblob_score'].min():.4f}, {df['textblob_score'].max():.4f}])")
 
 # VADER: Use compound score directly
 if 'compound_vader' not in df.columns:
     raise ValueError("compound_vader column not found")
 df['vader_score'] = df['compound_vader'].copy()
-print(f"✓ VADER: Using compound_vader (range: [{df['vader_score'].min():.4f}, {df['vader_score'].max():.4f}])")
+print(f"OK VADER: Using compound_vader (range: [{df['vader_score'].min():.4f}, {df['vader_score'].max():.4f}])")
 
 # Transformer: Create polarity score from sentiment label and confidence
 if 'sentiment_transformer' not in df.columns or 'confidence_transformer' not in df.columns:
@@ -71,7 +71,7 @@ df['transformer_score'] = df.apply(
     axis=1
 )
 
-print(f"✓ Transformer: Created polarity score from sentiment label × confidence")
+print(f"OK Transformer: Created polarity score from sentiment label × confidence")
 print(f"  Range: [{df['transformer_score'].min():.4f}, {df['transformer_score'].max():.4f}]")
 print(f"  Distribution: {df['transformer_score'].notna().sum():,} valid scores")
 
@@ -79,7 +79,7 @@ print(f"  Distribution: {df['transformer_score'].notna().sum():,} valid scores")
 if 'like_count' not in df.columns or 'reply_count' not in df.columns:
     raise ValueError("like_count or reply_count column not found")
 
-print(f"\n✓ Engagement metrics:")
+print(f"\nOK Engagement metrics:")
 print(f"  like_count: range [{df['like_count'].min():.0f}, {df['like_count'].max():.0f}], median={df['like_count'].median():.1f}")
 print(f"  reply_count: range [{df['reply_count'].min():.0f}, {df['reply_count'].max():.0f}], median={df['reply_count'].median():.1f}")
 
@@ -122,7 +122,7 @@ for model_name, sentiment_col in sentiment_columns.items():
         n_removed = len(df) - n_valid
         
         if n_valid < 100:
-            print(f"❌ ERROR: Only {n_valid} valid samples (need at least 100)")
+            print(f"ERROR ERROR: Only {n_valid} valid samples (need at least 100)")
             continue
         
         # Extract variables
@@ -170,19 +170,19 @@ for model_name, sentiment_col in sentiment_columns.items():
                 'n_removed': n_removed
             })
             
-            print(f"✓ (n={n_valid:,}, R²={r_squared:.6f}, p={p_value:.6f}, β={slope:.4f})")
+            print(f"OK (n={n_valid:,}, R²={r_squared:.6f}, p={p_value:.6f}, β={slope:.4f})")
             
         except Exception as e:
-            print(f"❌ ERROR: {str(e)}")
+            print(f"ERROR ERROR: {str(e)}")
             continue
 
 if len(results) == 0:
-    raise ValueError("❌ FATAL ERROR: No regressions could be calculated!")
+    raise ValueError("ERROR FATAL ERROR: No regressions could be calculated!")
 
 # Convert to DataFrame
 regression_df = pd.DataFrame(results)
 
-print(f"\n✓ Successfully performed {len(regression_df)} linear regressions")
+print(f"\nOK Successfully performed {len(regression_df)} linear regressions")
 
 # ============================================================================
 # STEP 4: CREATE OUTPUT TABLES
@@ -196,7 +196,7 @@ os.makedirs('outputs/figures', exist_ok=True)
 # Save raw results
 raw_output_path = 'outputs/tables/rq3_sentiment_engagement_regression.csv'
 regression_df.to_csv(raw_output_path, index=False)
-print(f"✓ Saved raw results: {raw_output_path}")
+print(f"OK Saved raw results: {raw_output_path}")
 
 # Create formatted version for publication
 formatted_df = regression_df.copy()
@@ -235,7 +235,7 @@ formatted_output = pd.DataFrame({
 
 formatted_output_path = 'outputs/tables/rq3_sentiment_engagement_regression_formatted.csv'
 formatted_output.to_csv(formatted_output_path, index=False)
-print(f"✓ Saved formatted results: {formatted_output_path}")
+print(f"OK Saved formatted results: {formatted_output_path}")
 
 # ============================================================================
 # STEP 5: CREATE SCATTER PLOTS WITH REGRESSION LINES
@@ -337,7 +337,7 @@ scatter_path = 'outputs/figures/rq3_sentiment_engagement_regression_scatter.png'
 plt.savefig(scatter_path, dpi=300, bbox_inches='tight', facecolor='white')
 plt.close()
 
-print(f"✓ Saved scatter plots: {scatter_path}")
+print(f"OK Saved scatter plots: {scatter_path}")
 
 # ============================================================================
 # STEP 6: CREATE FOREST PLOT (COEFFICIENT PLOT)
@@ -464,7 +464,7 @@ forest_path = 'outputs/figures/rq3_sentiment_engagement_regression_forest.png'
 plt.savefig(forest_path, dpi=300, bbox_inches='tight', facecolor='white')
 plt.close()
 
-print(f"✓ Saved forest plot: {forest_path}")
+print(f"OK Saved forest plot: {forest_path}")
 
 # ============================================================================
 # STEP 7: PRINT COMPREHENSIVE SUMMARY
@@ -536,10 +536,10 @@ is driven by multiple factors beyond emotional valence.
 print("="*70)
 print("--- FILES CREATED ---")
 print("="*70)
-print(f"\n✓ {raw_output_path}")
-print(f"✓ {formatted_output_path}")
-print(f"✓ {scatter_path}")
-print(f"✓ {forest_path}")
+print(f"\nOK {raw_output_path}")
+print(f"OK {formatted_output_path}")
+print(f"OK {scatter_path}")
+print(f"OK {forest_path}")
 
 print("\n" + "="*70)
 print("ANALYSIS COMPLETE!")

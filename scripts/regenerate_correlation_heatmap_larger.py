@@ -43,7 +43,7 @@ if not os.path.exists(data_path):
     raise FileNotFoundError(f"Could not find 03_sentiment_results.csv. Checked: {data_path}")
 
 df = pd.read_csv(data_path)
-print(f"✓ Loaded {len(df):,} comments from {data_path}")
+print(f"OK Loaded {len(df):,} comments from {data_path}")
 
 # ============================================================================
 # STEP 2: PREPARE SENTIMENT SCORES AND ENGAGEMENT METRICS
@@ -91,7 +91,7 @@ corr_columns = {
 
 corr_data = df[[v for v in corr_columns.values()]].copy()
 corr_data = corr_data.dropna()
-print(f"✓ Valid data points (complete cases): {len(corr_data):,}")
+print(f"OK Valid data points (complete cases): {len(corr_data):,}")
 
 # Rename columns for display
 corr_data_display = corr_data.rename(columns={v: k for k, v in corr_columns.items()})
@@ -100,7 +100,7 @@ corr_data_display = corr_data.rename(columns={v: k for k, v in corr_columns.item
 corr_spearman = corr_data_display.corr(method='spearman')
 corr_pearson = corr_data_display.corr(method='pearson')
 
-print(f"✓ Calculated Spearman and Pearson correlation matrices (5×5)")
+print(f"OK Calculated Spearman and Pearson correlation matrices (5×5)")
 print(f"\nSpearman ρ range: [{corr_spearman.values.min():.4f}, {corr_spearman.values.max():.4f}]")
 print(f"Pearson r range:  [{corr_pearson.values.min():.4f}, {corr_pearson.values.max():.4f}]")
 
@@ -174,7 +174,7 @@ output_path = os.path.join(output_dir, 'correlation_matrix.png')
 plt.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white', pad_inches=0.05)
 plt.close()
 
-print(f"✓ Saved Figure 9: {output_path}")
+print(f"OK Saved Figure 9: {output_path}")
 
 # ============================================================================
 # STEP 5: SAVE CORRELATION TABLES
@@ -185,7 +185,7 @@ tables_dir = os.path.join(_project_root, 'outputs', 'tables')
 os.makedirs(tables_dir, exist_ok=True)
 corr_spearman.to_csv(os.path.join(tables_dir, 'correlation_spearman.csv'))
 corr_pearson.to_csv(os.path.join(tables_dir, 'correlation_pearson.csv'))
-print("✓ Correlation tables saved (sentiment + engagement variables)")
+print("OK Correlation tables saved (sentiment + engagement variables)")
 
 # ============================================================================
 # SUMMARY

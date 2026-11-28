@@ -38,7 +38,7 @@ if not os.path.exists(data_path):
     raise FileNotFoundError(f"Could not find regression data file. Checked: {data_path}")
 
 df = pd.read_csv(data_path)
-print(f"✓ Loaded regression data: {len(df)} model-metric combinations")
+print(f"OK Loaded regression data: {len(df)} model-metric combinations")
 
 # ============================================================================
 # STEP 2: PREPARE DATA FOR PLOTTING
@@ -70,7 +70,7 @@ colors = {
 # Gray color for non-significant results
 gray_color = '#808080'  # Medium gray
 
-print(f"✓ Prepared data for plotting")
+print(f"OK Prepared data for plotting")
 print(f"  Significant results: {df['is_significant'].sum()}/{len(df)}")
 print(f"  Non-significant results: {(~df['is_significant']).sum()}/{len(df)}")
 
@@ -82,8 +82,8 @@ print("\n=== STEP 3: CREATING ENHANCED FOREST PLOT ===\n")
 # Set style
 sns.set_theme(style="whitegrid")
 
-# Create figure with appropriate size (wider for better spacing, slightly shorter to reduce bottom space)
-fig, ax = plt.subplots(figsize=(14, 8))
+# Taller aspect ratio so larger fonts stay readable when the figure is scaled
+fig, ax = plt.subplots(figsize=(13, 9.5))
 
 # Plot non-significant results first (gray, faded)
 non_sig_mask = ~df['is_significant']
@@ -98,7 +98,7 @@ if non_sig_mask.any():
                    fmt='o',  # Circle marker
                    color=gray_color,
                    alpha=0.5,  # Reduced opacity
-                   markersize=8,
+                   markersize=9,
                    capsize=4,
                    capthick=1.5,
                    elinewidth=1.5,
@@ -119,7 +119,7 @@ if sig_mask.any():
                    fmt='o',  # Circle marker
                    color=color,
                    alpha=1.0,  # Fully opaque
-                   markersize=12,  # Larger for significant
+                   markersize=13,  # Larger for significant
                    capsize=5,
                    capthick=2,
                    elinewidth=2,
@@ -131,134 +131,87 @@ ax.axvline(x=0, color='black', linestyle='--', linewidth=2, alpha=0.7, zorder=0)
 
 # Set y-axis labels
 ax.set_yticks(df['y_pos'])
-ax.set_yticklabels(df['label'], fontsize=12, fontweight='bold')
+ax.set_yticklabels(df['label'], fontsize=15, fontweight='bold')
+ax.tick_params(axis='x', labelsize=13)
+ax.set_ylim(-0.55, len(df) - 0.25)
 
 # Customize X-axis
 ax.set_xlabel('Association with Engagement (Standardized Beta)',
-             fontsize=14, fontweight='bold', labelpad=15)
+             fontsize=15, fontweight='bold', labelpad=28)
 
-# Get x-axis limits for annotation placement
-# Extend x-axis slightly to accommodate annotations
-x_min, x_max = ax.get_xlim()
-x_range = x_max - x_min
-# Extend x-axis by 15% on the right for annotations
-ax.set_xlim(x_min, x_max + x_range * 0.15)
-
-# Update x_max after setting new limits
-x_max_new = ax.get_xlim()[1]
-
-# Add coefficient value annotations for significant results (after setting xlim)
-# Extend x-axis further to accommodate annotations
+# Keep x-range tight around the data + short annotation labels
+ci_lo = df['slope_ci_lower'].min()
+ci_hi = df['slope_ci_upper'].max()
+pad = (ci_hi - ci_lo) * 0.12
+ax.set_xlim(ci_lo - pad, ci_hi + pad * 2.2)
 x_min_annot, x_max_annot = ax.get_xlim()
 x_range_annot = x_max_annot - x_min_annot
-ax.set_xlim(x_min_annot, x_max_annot + x_range_annot * 0.25)  # More space for annotations
 
 if sig_mask.any():
     sig_data = df[sig_mask]
     for idx, row in sig_data.iterrows():
         y_pos = row['y_pos']
         color = colors[row['engagement_metric']]
-        # Position annotation closer to CI to avoid legend overlap (moved left)
-        x_annotation = max(row['slope_ci_upper'], row['slope']) + x_range_annot * 0.05
-        # Add coefficient value with appropriate label based on direction
-        if row['slope'] > 0:
-            annotation_text = f"β = {row['slope']:.3f}\n(Significant Positive Correlation)"
-        else:
-            annotation_text = f"β = {row['slope']:.3f}\n(Significant Negative Correlation)"
+        # Short labels keep larger fonts readable without crowding the legend
+        x_annotation = max(row['slope_ci_upper'], row['slope']) + x_range_annot * 0.025
+        # Color + legend already mark significance; R² context is in Ch.4 text/table
+        annotation_text = f"β = {row['slope']:.3f}"
         ax.text(x_annotation, y_pos,
                annotation_text,
                va='center',
                ha='left',
-               fontsize=9,
+               fontsize=14,
                fontweight='bold',
                color=color,
-               linespacing=1.3)
+               clip_on=False)
 
 # Label the zero line at the top (with more vertical spacing)
-ax.text(0, len(df) - 0.15, 'No Effect Line',
+ax.text(0, len(df) - 0.38, 'No Effect Line',
        ha='center',
        va='bottom',
-       fontsize=10,
+       fontsize=12,
        fontweight='bold',
-       bbox=dict(boxstyle='round,pad=0.4', facecolor='white', edgecolor='black', alpha=0.95, linewidth=1.5),
+       bbox=dict(boxstyle='round,pad=0.35', facecolor='white', edgecolor='black', alpha=0.95, linewidth=1.5),
        zorder=3)
 
-# Add directional annotations below X-axis
-# Get updated x limits after extension
-x_min_final, x_max_final = ax.get_xlim()
-x_range_final = x_max_final - x_min_final
+# Directional cues go BELOW the x-axis title to avoid overlap
+fig.text(0.28, 0.055, '← Negatively Associated',
+         ha='left', va='center', fontsize=12, fontstyle='italic', color='#666666')
+fig.text(0.92, 0.055, 'Positively Associated →',
+         ha='right', va='center', fontsize=12, fontstyle='italic', color='#666666')
 
-# Negative side annotation (closer to axis)
-ax.text(x_min_final + x_range_final * 0.15, -0.5,
-       '← Negatively Associated',
-       ha='left',
-       va='top',
-       fontsize=11,
-       fontstyle='italic',
-       color='#666666',
-       transform=ax.get_xaxis_transform())
-
-# Positive side annotation (closer to axis)
-ax.text(x_max_final - x_range_final * 0.15, -0.5,
-       'Positively Associated →',
-       ha='right',
-       va='top',
-       fontsize=11,
-       fontstyle='italic',
-       color='#666666',
-       transform=ax.get_xaxis_transform())
-
-# Set main title with more spacing
 title = "Model Sensitivity Comparison: Transformer Detects Signals Traditional Lexicons Miss"
-ax.set_title(title,
-            fontsize=15, fontweight='bold', pad=35, y=1.08)
+subtitle = "Transformer shows a significant positive association with Likes, and TextBlob a significant negative association with Replies"
 
-# Add subtitle with proper spacing (further down, no box)
-subtitle = "Transformer shows a significant positive association with Likes (p < 0.05), while VADER and TextBlob show no significant link."
-ax.text(0.5, 1.02, subtitle,
-        transform=ax.transAxes,
-        ha='center',
-        va='bottom',
-        fontsize=10,
-        style='italic',
-        color='#555555')
+# Use figure-level title + axes subtitle so they never collide
+fig.suptitle(title, fontsize=16, fontweight='bold', y=0.98)
+ax.set_title(subtitle, fontsize=12, style='italic', color='#555555', pad=14)
 
-# Customize grid (subtle)
 ax.grid(True, alpha=0.2, linestyle='--', axis='x', linewidth=0.8)
-ax.grid(False, axis='y')  # No vertical grid
+ax.grid(False, axis='y')
 
-# Add color explanation legend in top-right corner
 from matplotlib.patches import Patch
 legend_elements = [
     Patch(facecolor='#0072B2', edgecolor='#0072B2', label='Likes (significant)'),
     Patch(facecolor='#D55E00', edgecolor='#D55E00', label='Replies (significant)'),
     Patch(facecolor='#808080', edgecolor='#808080', alpha=0.5, label='Non-significant')
 ]
-ax.legend(handles=legend_elements, loc='upper right', fontsize=9, framealpha=0.95, edgecolor='black', frameon=True)
+ax.legend(handles=legend_elements, loc='upper right', fontsize=13,
+          framealpha=0.97, edgecolor='black', frameon=True,
+          borderpad=0.65, labelspacing=0.5)
 
-# Add context footnote about R² (moved down to avoid X-axis labels, no box)
-footnote_text = "Note: Overall predictive power (R²) is low (<0.01%) for all models."
-ax.text(0.02, -0.12, footnote_text,
-        transform=ax.transAxes,
-        ha='left',
-        va='top',
-        fontsize=9,
-        style='italic',
-        color='#666666')
+fig.subplots_adjust(left=0.22, right=0.97, top=0.84, bottom=0.16)
 
-# Adjust layout to accommodate all elements with reduced bottom spacing
-# Leave space at top for title/subtitle, space at bottom for footnote
-plt.tight_layout(rect=[0, 0.05, 1, 0.90])
-
-# Create output directory if needed
 os.makedirs('outputs/figures', exist_ok=True)
 
-# Save enhanced forest plot
 enhanced_forest_path = 'outputs/figures/rq3_sentiment_engagement_regression_forest_enhanced.png'
-plt.savefig(enhanced_forest_path, dpi=300, bbox_inches='tight', facecolor='white')
+fig7_path = 'outputs/figures/Fig7_updated.png'
+plt.savefig(enhanced_forest_path, dpi=300, bbox_inches='tight', pad_inches=0.3, facecolor='white')
+plt.savefig(fig7_path, dpi=300, bbox_inches='tight', pad_inches=0.3, facecolor='white')
 plt.close()
 
-print(f"✓ Saved enhanced forest plot: {enhanced_forest_path}")
+print(f"OK Saved enhanced forest plot: {enhanced_forest_path}")
+print(f"OK Saved Fig7 copy: {fig7_path}")
 
 # ============================================================================
 # STEP 4: PRINT SUMMARY
@@ -268,23 +221,23 @@ print("ENHANCED FOREST PLOT CREATED SUCCESSFULLY")
 print("="*70)
 
 print("\n--- PLOT FEATURES ---")
-print("✓ Color coding by significance:")
+print("OK Color coding by significance:")
 print(f"  - Significant (p < 0.05): {sig_mask.sum()} results (colored, fully opaque)")
 print(f"  - Non-significant (p ≥ 0.05): {non_sig_mask.sum()} results (gray, 50% opacity)")
-print("✓ User-friendly axes:")
+print("OK User-friendly axes:")
 print("  - X-axis: 'Association with Engagement (Standardized Beta)'")
 print("  - Directional annotations: '← Negatively Associated' and 'Positively Associated →'")
 print("  - Zero line labeled: 'No Effect Line'")
-print("✓ Narrative alignment:")
+print("OK Narrative alignment:")
 print("  - Title focuses on model sensitivity comparison")
 print("  - Subtitle highlights Transformer's detection capability")
 print("  - Language emphasizes association rather than impact")
-print("  - Context footnote about low R² values")
-print("✓ Clean annotations:")
+print("  - R² context left to chapter text/table (not on figure)")
+print("OK Clean annotations:")
 print("  - Coefficient values shown only for significant results")
-print("  - No complex p-value annotations")
-print("✓ De-cluttered:")
-print("  - No legend (relies on direct coloring)")
+print("  - No R² footnote on the figure")
+print("OK De-cluttered:")
+print("  - Color + legend for significance")
 print("  - Clear, descriptive title")
 
 print("\n" + "="*70)

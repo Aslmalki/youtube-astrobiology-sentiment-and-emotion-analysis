@@ -51,13 +51,13 @@ if not os.path.exists(data_path):
     data_path = '../data/processed/03_sentiment_results.csv'
 
 df = pd.read_csv(data_path, nrows=None)  # Load all data
-print(f"✓ Loaded dataset: {len(df):,} comments, {len(df.columns)} columns")
+print(f"OK Loaded dataset: {len(df):,} comments, {len(df.columns)} columns")
 
 # Use comment_text_original for emotion detection
 if 'comment_text_original' not in df.columns:
     raise ValueError("comment_text_original column not found")
 
-print(f"✓ Using 'comment_text_original' for emotion detection")
+print(f"OK Using 'comment_text_original' for emotion detection")
 
 # ============================================================================
 # PART 2: EMOTION DETECTION
@@ -67,7 +67,7 @@ print("\n=== PART 2: EMOTION DETECTION ===\n")
 # Check if emotions already detected
 emotion_output_path = 'data/processed/youtube_comments_with_emotions.csv'
 if os.path.exists(emotion_output_path):
-    print(f"✓ Emotion data already exists. Loading from: {emotion_output_path}")
+    print(f"OK Emotion data already exists. Loading from: {emotion_output_path}")
     df_emotions = pd.read_csv(emotion_output_path)
     print(f"  Loaded {len(df_emotions):,} comments with emotion data")
 else:
@@ -79,7 +79,7 @@ else:
     
     # Get emotion labels
     emotion_labels = model.config.id2label
-    print(f"✓ Model loaded. Detecting {len(emotion_labels)} emotions")
+    print(f"OK Model loaded. Detecting {len(emotion_labels)} emotions")
     print(f"  Device: {DEVICE}")
     print(f"  Batch size: {BATCH_SIZE}")
     
@@ -120,12 +120,12 @@ else:
     
     # Save
     df_emotions.to_csv(emotion_output_path, index=False)
-    print(f"\n✓ Saved emotion data to: {emotion_output_path}")
+    print(f"\nOK Saved emotion data to: {emotion_output_path}")
 
 # Get emotion column names
 emotion_cols = [col for col in df_emotions.columns if col.startswith('emotion_')]
 emotion_names = [col.replace('emotion_', '') for col in emotion_cols]
-print(f"\n✓ Detected {len(emotion_names)} emotions")
+print(f"\nOK Detected {len(emotion_names)} emotions")
 
 # ============================================================================
 # PART 3: DESCRIPTIVE ANALYSIS & VISUALIZATIONS
@@ -138,7 +138,7 @@ emotion_counts = df_emotions['dominant_emotion'].value_counts()
 if 'neutral' in emotion_counts.index:
     emotion_counts = emotion_counts.drop('neutral')
 
-print(f"✓ Calculated emotion distribution")
+print(f"OK Calculated emotion distribution")
 print(f"  Top 5 emotions: {emotion_counts.head(5).to_dict()}")
 
 # Save overall distribution table
@@ -148,7 +148,7 @@ emotion_dist_overall = pd.DataFrame({
     'percentage': (emotion_counts.values / len(df_emotions) * 100).round(2)
 })
 emotion_dist_overall.to_csv('outputs/tables/emotion_distribution_overall.csv', index=False)
-print(f"✓ Saved: outputs/tables/emotion_distribution_overall.csv")
+print(f"OK Saved: outputs/tables/emotion_distribution_overall.csv")
 
 # ============================================================================
 # FIGURE 1: OVERALL EMOTION DISTRIBUTION
@@ -169,7 +169,7 @@ ax.grid(axis='x', alpha=0.3, linestyle='--')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig1a_bar_chart.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig1a_bar_chart.png")
+print("OK Saved: outputs/figures/fig1a_bar_chart.png")
 
 # Option 1B & 1C: Clustered Bar Chart and Dendrogram
 print("Creating fig1b_clustered_bar_chart.png and fig1c_dendrogram.png...")
@@ -218,7 +218,7 @@ ax.set_ylabel('Distance', fontsize=12, fontweight='bold')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig1c_dendrogram.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig1c_dendrogram.png")
+print("OK Saved: outputs/figures/fig1c_dendrogram.png")
 
 # Get cluster assignments
 n_clusters = 4  # Adjust as needed
@@ -256,7 +256,7 @@ ax.grid(axis='x', alpha=0.3, linestyle='--')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig1b_clustered_bar_chart.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig1b_clustered_bar_chart.png")
+print("OK Saved: outputs/figures/fig1b_clustered_bar_chart.png")
 
 # ============================================================================
 # FIGURE 2: EMOTION BY TOPIC
@@ -288,7 +288,7 @@ else:
     plt.tight_layout()
     plt.savefig('outputs/figures/fig2a_grouped_bar.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("✓ Saved: outputs/figures/fig2a_grouped_bar.png")
+    print("OK Saved: outputs/figures/fig2a_grouped_bar.png")
     
     # Option 2B: Heatmap
     print("Creating fig2b_heatmap.png...")
@@ -309,13 +309,13 @@ else:
     plt.tight_layout()
     plt.savefig('outputs/figures/fig2b_heatmap.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("✓ Saved: outputs/figures/fig2b_heatmap.png")
+    print("OK Saved: outputs/figures/fig2b_heatmap.png")
     
     # Save topic distribution table
     emotion_by_topic = pd.crosstab(df_emotions['search_query'], 
                                   df_emotions['dominant_emotion'])
     emotion_by_topic.to_csv('outputs/tables/emotion_distribution_by_topic.csv')
-    print("✓ Saved: outputs/tables/emotion_distribution_by_topic.csv")
+    print("OK Saved: outputs/tables/emotion_distribution_by_topic.csv")
 
 # ============================================================================
 # FIGURE 3: EMOTION RELATIONSHIPS
@@ -338,7 +338,7 @@ ax.set_title('Emotion Correlation Matrix\n(Top 15 Emotions)',
 plt.tight_layout()
 plt.savefig('outputs/figures/fig3a_correlation_heatmap.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig3a_correlation_heatmap.png")
+print("OK Saved: outputs/figures/fig3a_correlation_heatmap.png")
 
 # Option 3B: Network Graph
 print("Creating fig3b_network_graph.png...")
@@ -395,7 +395,7 @@ ax.axis('off')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig3b_network_graph.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig3b_network_graph.png")
+print("OK Saved: outputs/figures/fig3b_network_graph.png")
 
 # ============================================================================
 # PART 4: INFERENTIAL ANALYSIS - EMOTION & ENGAGEMENT REGRESSION
@@ -448,7 +448,7 @@ for emotion_name in top_15_emotion_names:
 
 regression_df = pd.DataFrame(regression_results)
 regression_df.to_csv('outputs/tables/emotion_engagement_regression.csv', index=False)
-print(f"✓ Saved: outputs/tables/emotion_engagement_regression.csv")
+print(f"OK Saved: outputs/tables/emotion_engagement_regression.csv")
 print(f"  {len(regression_df)} emotion-metric combinations analyzed")
 
 # ============================================================================
@@ -496,7 +496,7 @@ ax.grid(axis='x', alpha=0.3, linestyle='--')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig4a_forest_plot.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig4a_forest_plot.png")
+print("OK Saved: outputs/figures/fig4a_forest_plot.png")
 
 # Option 4B: Annotated Forest Plot
 print("Creating fig4b_annotated_forest_plot.png...")
@@ -548,7 +548,7 @@ ax.grid(axis='x', alpha=0.3, linestyle='--')
 plt.tight_layout()
 plt.savefig('outputs/figures/fig4b_annotated_forest_plot.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/fig4b_annotated_forest_plot.png")
+print("OK Saved: outputs/figures/fig4b_annotated_forest_plot.png")
 
 print("\n" + "="*70)
 print("EMOTION ANALYSIS COMPLETE!")

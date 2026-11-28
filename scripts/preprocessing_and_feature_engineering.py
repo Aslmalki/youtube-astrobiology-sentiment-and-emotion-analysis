@@ -64,7 +64,7 @@ if 'comment_text_original' not in df.columns:
 
 # Create text_raw column (no preprocessing)
 df['text_raw'] = df['comment_text_original'].astype(str)
-print(f"✓ Created text_raw column")
+print(f"OK Created text_raw column")
 
 # Preprocessing functions
 def preprocess_for_textblob(text):
@@ -187,7 +187,7 @@ df['text_transformer'] = df['text_raw'].progress_apply(preprocess_for_transforme
 # Track D: text_raw already exists (no preprocessing)
 print("\n4. text_raw preserved for engagement features")
 
-print("\n✓ All four preprocessing tracks created")
+print("\nOK All four preprocessing tracks created")
 print(f"  text_raw: {len(df[df['text_raw'].str.strip() != ''])}, non-empty texts")
 print(f"  text_textblob: {len(df[df['text_textblob'].str.strip() != ''])}, non-empty texts")
 print(f"  text_vader: {len(df[df['text_vader'].str.strip() != ''])}, non-empty texts")
@@ -221,7 +221,7 @@ try:
     
     assert '!!!' in text_transformer, "Transformer: Punctuation MUST be preserved!"
     
-    print("\n✓✓✓ All preprocessing validation tests PASSED! ✓✓✓")
+    print("\nOK All preprocessing validation tests PASSED! OK")
 except AssertionError as e:
     print(f"\n✗✗✗ VALIDATION FAILED: {e} ✗✗✗")
     raise
@@ -237,7 +237,7 @@ df['exclamation_count'] = df['text_raw'].str.count('!').fillna(0).astype('int32'
 df['text_length'] = df['text_raw'].str.len().fillna(0).astype('int32')
 df['word_count'] = df['text_raw'].str.split().str.len().fillna(0).astype('int32')
 
-print("✓ Created vectorized features (question_count, exclamation_count, text_length, word_count)")
+print("OK Created vectorized features (question_count, exclamation_count, text_length, word_count)")
 
 # Caps ratio (requires apply)
 def calculate_caps_ratio(text):
@@ -248,7 +248,7 @@ def calculate_caps_ratio(text):
 
 tqdm.pandas(desc="Calculating caps ratio")
 df['caps_ratio'] = df['text_raw'].progress_apply(calculate_caps_ratio).astype('float32')
-print("✓ Created caps_ratio")
+print("OK Created caps_ratio")
 
 # Emoji count (requires apply)
 def count_emojis(text):
@@ -264,9 +264,9 @@ def count_emojis(text):
 
 tqdm.pandas(desc="Counting emojis")
 df['emoji_count'] = df['text_raw'].progress_apply(count_emojis).astype('int32')
-print("✓ Created emoji_count")
+print("OK Created emoji_count")
 
-print("\n✓ All engagement features extracted")
+print("\nOK All engagement features extracted")
 print(f"  Question marks: {df['question_count'].sum():,} total")
 print(f"  Exclamation marks: {df['exclamation_count'].sum():,} total")
 print(f"  Emojis: {df['emoji_count'].sum():,} total")
@@ -280,7 +280,7 @@ df.to_csv(output_path, index=False)
 print("=" * 60)
 print("SAVING PREPROCESSED DATA")
 print("=" * 60)
-print(f"✓ Preprocessed data saved: {output_path}")
+print(f"OK Preprocessed data saved: {output_path}")
 print(f"  Columns: {len(df.columns)}")
 print(f"  Rows: {len(df):,}")
 print(f"  Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")

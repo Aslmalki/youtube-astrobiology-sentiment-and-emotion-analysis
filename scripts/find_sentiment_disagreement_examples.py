@@ -35,7 +35,7 @@ cols_to_load = [
 
 df = pd.read_csv(data_file, usecols=cols_to_load)
 
-print(f"✓ Loaded {len(df):,} comments")
+print(f"OK Loaded {len(df):,} comments")
 print()
 
 # ============================================================================
@@ -164,7 +164,7 @@ print()
 output_path = 'outputs/tables/sentiment_method_disagreement_examples.csv'
 output_df.to_csv(output_path, index=False)
 
-print(f"✓ Saved examples to: {output_path}")
+print(f"OK Saved examples to: {output_path}")
 print()
 
 # Display the examples

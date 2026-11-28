@@ -125,7 +125,7 @@ outliers_export.insert(0, 'Rank', range(1, len(outliers_export) + 1))
 output_path = os.path.join(output_dir, 'all_outliers_complete.csv')
 outliers_export.to_csv(output_path, index=False, encoding='utf-8')
 
-print(f"\n✓ Saved ALL outliers to: {output_path}")
+print(f"\nOK Saved ALL outliers to: {output_path}")
 print(f"  Total rows: {len(outliers_export):,}")
 print(f"  Total columns: {len(outliers_export.columns)}")
 print(f"  File size: {os.path.getsize(output_path) / 1024 / 1024:.2f} MB")

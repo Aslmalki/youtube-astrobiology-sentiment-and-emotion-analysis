@@ -173,7 +173,7 @@ else:
 print(f"Effect Size Interpretation: {effect_interpretation}")
 
 if p_value < 0.05:
-    print(f"\n✓ Statistically significant association (p < 0.05)")
+    print(f"\nOK Statistically significant association (p < 0.05)")
     print(f"  The emotion distribution differs significantly between outliers and typical comments.")
 else:
     print(f"\n✗ No statistically significant association (p >= 0.05)")
@@ -214,7 +214,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(output_dir, 'emotion_outlier_comparison.png'), 
             dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/emotion_outlier_comparison.png")
+print("OK Saved: outputs/figures/emotion_outlier_comparison.png")
 
 # Figure 2: Difference plot (outliers - typical)
 top_20_diff = comparison_df.nlargest(20, 'outlier_pct')
@@ -237,7 +237,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(output_dir, 'emotion_outlier_difference.png'), 
             dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: outputs/figures/emotion_outlier_difference.png")
+print("OK Saved: outputs/figures/emotion_outlier_difference.png")
 
 # ============================================================================
 # SAVE RESULTS
@@ -251,11 +251,11 @@ os.makedirs(tables_dir, exist_ok=True)
 
 # Save comparison table
 comparison_df.to_csv(os.path.join(tables_dir, 'emotion_outlier_comparison.csv'), index=False)
-print(f"✓ Saved: outputs/tables/emotion_outlier_comparison.csv")
+print(f"OK Saved: outputs/tables/emotion_outlier_comparison.csv")
 
 # Save contingency table
 contingency_table.to_csv(os.path.join(tables_dir, 'emotion_outlier_contingency.csv'))
-print(f"✓ Saved: outputs/tables/emotion_outlier_contingency.csv")
+print(f"OK Saved: outputs/tables/emotion_outlier_contingency.csv")
 
 # Save summary statistics
 summary_results = {
@@ -271,7 +271,7 @@ summary_results = {
 
 summary_df = pd.DataFrame([summary_results])
 summary_df.to_csv(os.path.join(tables_dir, 'emotion_outlier_chi_square_results.csv'), index=False)
-print(f"✓ Saved: outputs/tables/emotion_outlier_chi_square_results.csv")
+print(f"OK Saved: outputs/tables/emotion_outlier_chi_square_results.csv")
 
 # ============================================================================
 # GENERATE REPORT
@@ -367,7 +367,7 @@ report_path = os.path.join(project_root, 'outputs/emotion_outlier_analysis_repor
 with open(report_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(report_lines))
 
-print(f"\n✓ Report saved to: {report_path}")
+print(f"\nOK Report saved to: {report_path}")
 
 print("\n" + "=" * 80)
 print("ANALYSIS COMPLETE")

@@ -90,7 +90,7 @@ if low_expected_pct > 20:
     print("⚠ Warning: More than 20% of cells have expected frequency < 5.")
     print("  Consider combining rare emotions or using Fisher's exact test.")
 else:
-    print("✓ Chi-square assumptions met (less than 20% of cells with expected frequency < 5)")
+    print("OK Chi-square assumptions met (less than 20% of cells with expected frequency < 5)")
 
 # Perform chi-square test
 print("\n" + "=" * 80)
@@ -180,15 +180,15 @@ os.makedirs(output_dir, exist_ok=True)
 
 # Save contingency table (top 12)
 contingency_table.to_csv(os.path.join(output_dir, 'emotion_topic_contingency_top12.csv'))
-print(f"✓ Saved: outputs/tables/emotion_topic_contingency_top12.csv")
+print(f"OK Saved: outputs/tables/emotion_topic_contingency_top12.csv")
 
 # Save contingency table (all emotions)
 contingency_table_all.to_csv(os.path.join(output_dir, 'emotion_topic_contingency_all.csv'))
-print(f"✓ Saved: outputs/tables/emotion_topic_contingency_all.csv")
+print(f"OK Saved: outputs/tables/emotion_topic_contingency_all.csv")
 
 # Save expected frequencies
 expected_df.to_csv(os.path.join(output_dir, 'emotion_topic_expected_frequencies_top12.csv'))
-print(f"✓ Saved: outputs/tables/emotion_topic_expected_frequencies_top12.csv")
+print(f"OK Saved: outputs/tables/emotion_topic_expected_frequencies_top12.csv")
 
 # Save summary results
 summary_results = pd.DataFrame({
@@ -202,7 +202,7 @@ summary_results = pd.DataFrame({
                     'Yes' if p_value_all < 0.05 else 'No']
 })
 summary_results.to_csv(os.path.join(output_dir, 'chi_square_emotion_topic_results.csv'), index=False)
-print(f"✓ Saved: outputs/tables/chi_square_emotion_topic_results.csv")
+print(f"OK Saved: outputs/tables/chi_square_emotion_topic_results.csv")
 
 # ============================================================================
 # GENERATE REPORT FOR MANUSCRIPT
@@ -333,7 +333,7 @@ report_path = os.path.join(report_dir, 'chi_square_emotion_topic_report.txt')
 with open(report_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(report_lines))
 
-print(f"\n✓ Report saved to: {report_path}")
+print(f"\nOK Report saved to: {report_path}")
 
 print("\n" + "=" * 80)
 print("ANALYSIS COMPLETE")

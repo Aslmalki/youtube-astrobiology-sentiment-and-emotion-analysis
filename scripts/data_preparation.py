@@ -38,8 +38,8 @@ print("\n" + "=" * 80)
 print("CLEARING MEMORY AND CACHE")
 print("=" * 80)
 gc.collect()
-print("✅ Garbage collection completed")
-print("✅ Memory cleared - starting with clean state")
+print("OK Garbage collection completed")
+print("OK Memory cleared - starting with clean state")
 print("")
 
 # ============================================================================
@@ -105,17 +105,17 @@ def load_csv_files(directory_path, file_pattern="*.csv"):
             if topic:
                 df['file_source_topic'] = topic
                 topic_counts[topic] = topic_counts.get(topic, 0) + len(df)
-                print(f"✓ {file_name}: {len(df):,} rows → {topic}")
+                print(f"OK {file_name}: {len(df):,} rows → {topic}")
             else:
                 # Flag unknown files but still load them
-                print(f"❌ WARNING: Could not determine topic for {file_name}")
+                print(f"ERROR WARNING: Could not determine topic for {file_name}")
                 df['file_source_topic'] = 'UNKNOWN'
                 unknown_files.append(file_name)
             
             dataframes.append(df)
             
         except Exception as e:
-            print(f"❌ Error loading {file_path}: {e}")
+            print(f"ERROR Error loading {file_path}: {e}")
             continue
     
     if len(dataframes) == 0:
@@ -174,29 +174,29 @@ print("=" * 60)
 
 # Validate comments
 if 'file_source_topic' in comments_df.columns:
-    print("\n✅ Comments files - Topic distribution:")
+    print("\nOK Comments files - Topic distribution:")
     topic_dist = comments_df['file_source_topic'].value_counts()
     print(topic_dist)
     
     unknown_count = (comments_df['file_source_topic'] == 'UNKNOWN').sum()
     if unknown_count > 0:
-        print(f"\n❌ WARNING: {unknown_count:,} comment rows with UNKNOWN topic!")
+        print(f"\nERROR WARNING: {unknown_count:,} comment rows with UNKNOWN topic!")
         print("Some files didn't match expected naming patterns.")
     else:
-        print(f"\n✅ All {len(comments_df):,} comment rows have valid topics")
+        print(f"\nOK All {len(comments_df):,} comment rows have valid topics")
 else:
-    raise ValueError("❌ CRITICAL: file_source_topic column missing from comments_df!")
+    raise ValueError("ERROR CRITICAL: file_source_topic column missing from comments_df!")
 
 # Validate metadata
 if 'file_source_topic' in metadata_df.columns:
-    print("\n✅ Metadata files - Topic distribution:")
+    print("\nOK Metadata files - Topic distribution:")
     print(metadata_df['file_source_topic'].value_counts())
     
     unknown_count_meta = (metadata_df['file_source_topic'] == 'UNKNOWN').sum()
     if unknown_count_meta > 0:
-        print(f"\n❌ WARNING: {unknown_count_meta:,} metadata rows with UNKNOWN topic!")
+        print(f"\nERROR WARNING: {unknown_count_meta:,} metadata rows with UNKNOWN topic!")
 else:
-    raise ValueError("❌ CRITICAL: file_source_topic column missing from metadata_df!")
+    raise ValueError("ERROR CRITICAL: file_source_topic column missing from metadata_df!")
 
 # Verify expected file counts
 print("\n" + "=" * 60)
@@ -215,7 +215,7 @@ if num_metadata_files != 5:
     print(f"⚠️  WARNING: Expected 5 metadata files, but loaded {num_metadata_files}")
     print("Check if any files are missing from raw/Metadata/")
 
-print("\n✅ Validation complete")
+print("\nOK Validation complete")
 
 # ============================================================================
 # Cell 6: Handle Duplicates
@@ -320,14 +320,14 @@ if 'file_source_topic' in merged_df.columns:
         # COMPLETELY DELETE the old corrupted column
         print(f"\n🗑️  Deleting old corrupted search_query column...")
         merged_df = merged_df.drop(columns=['search_query'])
-        print(f"✓ Old search_query column DELETED")
+        print(f"OK Old search_query column DELETED")
     else:
         print(f"\nℹ️  No existing search_query column found (good)")
     
     # STEP 2: Create brand NEW search_query from filename-based topics
     print(f"\n🆕 Creating fresh search_query from file_source_topic...")
     merged_df['search_query'] = merged_df['file_source_topic'].copy()
-    print(f"✓ New search_query column CREATED from filenames")
+    print(f"OK New search_query column CREATED from filenames")
     
     # STEP 3: Verify the new column
     new_unique = merged_df['search_query'].nunique()
@@ -342,21 +342,21 @@ if 'file_source_topic' in merged_df.columns:
     
     # STEP 4: Clean up temporary column
     merged_df = merged_df.drop(columns=['file_source_topic'])
-    print(f"\n✓ Cleaned up temporary file_source_topic column")
+    print(f"\nOK Cleaned up temporary file_source_topic column")
     
     # STEP 5: Final validation
     if new_invalid == 0 and new_unique == 5 and new_nan == 0:
-        print(f"\n✅ CORRUPTION FIX SUCCESSFUL!")
+        print(f"\nOK CORRUPTION FIX SUCCESSFUL!")
         print(f"   All {len(merged_df):,} rows have valid topics")
         print(f"   Topics: {sorted(merged_df['search_query'].unique().tolist())}")
     else:
-        print(f"\n❌ CORRUPTION FIX FAILED!")
+        print(f"\nERROR CORRUPTION FIX FAILED!")
         print(f"   Invalid rows: {new_invalid:,}")
         print(f"   NaN rows: {new_nan:,}")
         print(f"   Unique topics: {new_unique} (expected 5)")
         raise ValueError("Corruption fix validation failed")
 else:
-    raise ValueError("❌ CRITICAL: file_source_topic column not found!")
+    raise ValueError("ERROR CRITICAL: file_source_topic column not found!")
 
 print("=" * 60)
 
@@ -386,15 +386,15 @@ if len(topic_dist_final) != 5:
     print(f"\n⚠️  WARNING: Expected exactly 5 topics, found {len(topic_dist_final)}")
     raise ValueError("Expected exactly 5 topics after corruption fix")
 else:
-    print(f"\n✅ Confirmed: Exactly 5 unique topics as expected")
+    print(f"\nOK Confirmed: Exactly 5 unique topics as expected")
 
 if nan_count > 0 or invalid_count > 0:
-    print(f"\n❌ VALIDATION FAILED!")
+    print(f"\nERROR VALIDATION FAILED!")
     print(f"   {nan_count:,} NaN values remain")
     print(f"   {invalid_count:,} invalid values remain")
     raise ValueError("Corruption fix failed - data still contains invalid topics")
 
-print(f"\n✅ VALIDATION PASSED: All topics are valid!")
+print(f"\nOK VALIDATION PASSED: All topics are valid!")
 print(f"\n{'='*60}")
 
 # Store in df for next steps
@@ -488,12 +488,12 @@ for i, (idx, row) in enumerate(top_10_languages.iterrows()):
 
 plt.tight_layout()
 plt.savefig('outputs/figures/language_distribution.png', dpi=300, bbox_inches='tight', facecolor='white')
-print("✓ Language distribution plot saved to outputs/figures/language_distribution.png")
+print("OK Language distribution plot saved to outputs/figures/language_distribution.png")
 plt.close()
 
 # Save full language distribution table
 language_distribution.to_csv('outputs/tables/language_distribution.csv', index=False)
-print("✓ Language distribution table saved to outputs/tables/language_distribution.csv")
+print("OK Language distribution table saved to outputs/tables/language_distribution.csv")
 
 # ============================================================================
 # Cell 13: Filter to English Comments Only
@@ -531,12 +531,12 @@ engagement_cols = ['like_count', 'reply_count']
 for col in engagement_cols:
     if col in df_english.columns:
         df_english[col] = pd.to_numeric(df_english[col], errors='coerce').fillna(0).astype('int32')
-        print(f"✓ Converted {col} to int32")
+        print(f"OK Converted {col} to int32")
 
 # Keep video_view_count as int64 (may exceed int32 range)
 if 'video_view_count' in df_english.columns:
     df_english['video_view_count'] = pd.to_numeric(df_english['video_view_count'], errors='coerce').fillna(0).astype('int64')
-    print(f"✓ Converted video_view_count to int64")
+    print(f"OK Converted video_view_count to int64")
 
 # Convert categorical columns to category type for memory efficiency
 # CRITICAL FIX: search_query should NOT be converted to category
@@ -545,7 +545,7 @@ categorical_cols = ['channel_title', 'comment_type']  # Removed 'search_query' f
 for col in categorical_cols:
     if col in df_english.columns:
         df_english[col] = df_english[col].astype('category')
-        print(f"✓ Converted {col} to category")
+        print(f"OK Converted {col} to category")
 
 # CRITICAL FIX: Before data type optimization, ensure search_query is clean
 # Filter out ANY rows with invalid topics (defensive programming)
@@ -574,12 +574,12 @@ if 'search_query' in df_english.columns:
     df_english = df_english[df_english['search_query'] != 'nan'].copy()
     df_english = df_english[df_english['search_query'].isin(VALID_TOPICS)].copy()
     
-    print(f"✓ Cleaned search_query column (string type, no categorical metadata)")
+    print(f"OK Cleaned search_query column (string type, no categorical metadata)")
 
 # Verify search_query has exactly 5 topics
 if 'search_query' in df_english.columns:
     unique_topics = df_english['search_query'].nunique()
-    print(f"\n✓ search_query validation:")
+    print(f"\nOK search_query validation:")
     print(f"  Unique topics: {unique_topics}")
     print(f"  Expected: 5 topics")
     
@@ -588,9 +588,9 @@ if 'search_query' in df_english.columns:
         print(f"  Topics found: {df_english['search_query'].unique().tolist()}")
         # Force filter to only valid topics
         df_english = df_english[df_english['search_query'].isin(VALID_TOPICS)].copy()
-        print(f"  ✅ After forced filter: {df_english['search_query'].nunique()} topics")
+        print(f"  OK After forced filter: {df_english['search_query'].nunique()} topics")
     else:
-        print(f"  ✅ Confirmed: Exactly 5 topics as expected")
+        print(f"  OK Confirmed: Exactly 5 topics as expected")
         print(f"  Topics: {sorted(df_english['search_query'].unique().tolist())}")
 
 # Display memory usage
@@ -655,14 +655,14 @@ if 'search_query' in df_english.columns:
     final_nan_strings = (df_english['search_query'] == 'nan').sum()
     
     if final_invalid > 0 or final_nan > 0 or final_nan_strings > 0 or final_unique != 5:
-        print(f"\n❌ CRITICAL: Data still corrupted before save!")
+        print(f"\nERROR CRITICAL: Data still corrupted before save!")
         print(f"   Unique topics: {final_unique} (expected 5)")
         print(f"   Invalid: {final_invalid:,}")
         print(f"   NaN: {final_nan:,}")
         print(f"   'nan' strings: {final_nan_strings:,}")
         raise ValueError("Cannot save corrupted data! Fix failed.")
     else:
-        print(f"\n✅ PRE-SAVE VALIDATION PASSED:")
+        print(f"\nOK PRE-SAVE VALIDATION PASSED:")
         print(f"   Unique topics: {final_unique}")
         print(f"   Invalid: {final_invalid:,}")
         print(f"   NaN: {final_nan:,}")
@@ -675,12 +675,12 @@ gc.collect()
 # Delete existing file if it exists (to ensure clean write)
 if os.path.exists(output_path):
     os.remove(output_path)
-    print(f"✓ Removed existing file to ensure clean write")
+    print(f"OK Removed existing file to ensure clean write")
 
 # Save with explicit parameters to ensure clean write
 df_english.to_csv(output_path, index=False, encoding='utf-8')
 
-print(f"✓ Saved cleaned dataset to: {output_path}")
+print(f"OK Saved cleaned dataset to: {output_path}")
 print(f"  Rows: {len(df_english):,}")
 print(f"  Columns: {len(df_english.columns)}")
 print(f"  Memory: {df_english.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
@@ -706,17 +706,17 @@ try:
         print(f"  Invalid topics: {invalid_verify:,}")
         
         if invalid_verify == 0 and nan_verify == 0 and unique_topics_verify == 5:
-            print(f"\n✅✅✅ SAVED FILE VERIFICATION PASSED! ✅✅✅")
+            print(f"\nOK SAVED FILE VERIFICATION PASSED! OK")
             print(f"   File is clean: 5 topics, 0 corruption")
         else:
-            print(f"\n❌ WARNING: Saved file verification failed!")
+            print(f"\nERROR WARNING: Saved file verification failed!")
             print(f"   Expected: 5 topics, 0 corruption")
             print(f"   Found: {unique_topics_verify} topics, {invalid_verify + nan_verify} corrupted rows")
     else:
-        print("❌ ERROR: search_query column not found in saved file!")
+        print("ERROR ERROR: search_query column not found in saved file!")
         
 except Exception as e:
-    print(f"❌ ERROR verifying saved file: {e}")
+    print(f"ERROR ERROR verifying saved file: {e}")
     import traceback
     traceback.print_exc()
 
@@ -741,16 +741,16 @@ print(f"Invalid values: {final_invalid:,}")
 print(f"Total corrupted: {final_nan + final_invalid:,}")
 
 if final_nan == 0 and final_invalid == 0:
-    print("\n✅✅✅ CORRUPTION FIX SUCCESSFUL! ✅✅✅")
+    print("\nOK CORRUPTION FIX SUCCESSFUL! OK")
     print("   All rows have valid topics from filenames")
     print(f"   Topic distribution: {df_english['search_query'].value_counts().to_dict()}")
 else:
-    print(f"\n❌ VALIDATION FAILED: {final_nan + final_invalid:,} corrupted rows remain")
+    print(f"\nERROR VALIDATION FAILED: {final_nan + final_invalid:,} corrupted rows remain")
 
 # Clean up memory
 del comments_df, metadata_df, merged_df, df
 gc.collect()
-print("\n✓ Memory cleaned up")
+print("\nOK Memory cleaned up")
 
 print("\n" + "=" * 60)
 print("NOTEBOOK 1 COMPLETE")
