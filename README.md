@@ -2,7 +2,7 @@
 
 **Authors:** Abdullah Almalki, Anamaria Berea, Andreas Schwarz
 
-**Status:** To appear in PLOS Complex Systems
+**Status:** under review in PLOS Complex Systems
 
 ---
 
